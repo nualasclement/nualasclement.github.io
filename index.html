@@ -96,6 +96,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88
 .cover{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--c)}
 .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35) 38%,transparent 40%) 0 0/9px 9px;-webkit-mask:linear-gradient(135deg,transparent 15%,#000 85%);mask:linear-gradient(135deg,transparent 15%,#000 85%)}
 .cover b{position:relative;font:900 clamp(56px,9vw,120px) Archivo,sans-serif;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cover.shot::before{display:none}.cover.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink);width:fit-content}
 .pill.live{background:var(--acc);color:#fff}
 </style>
@@ -190,22 +191,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const P=[
  {n:"Alias",i:"Al",c:"#1d3cff",cat:"Applis & SaaS",s:"En cours",live:1,f:1,d:"Coller → Anonymiser → Copier. Une IA locale, sans Internet, masque noms, IBAN, adresses et téléphones avant d'envoyer un texte à Claude, ChatGPT ou DeepSeek.",t:["IA locale","Vie privée","RH"]},
  {n:"Veritas AI",i:"Ve",c:"#0d7a5f",cat:"Applis & SaaS",s:"Refonte",f:1,d:"Fact-checking d'articles de presse par IA. Né sur Base44, en pleine refonte complète pour en devenir propriétaire du code.",t:["IA","Presse"]},
- {n:"Myrmex",i:"My",c:"#b5482a",cat:"Jeux",s:"v1.4",live:1,f:1,d:"Un jeu de colonie de fourmis jouable dans le navigateur, avec œufs surprises, boutique et collection à compléter.",t:["Navigateur","Collection"]},
- {n:"Rang de Vie",i:"Rg",c:"#7a2cff",cat:"Outils perso",s:"En cours",d:"Six stats de vie (Force, Souffle, Mental, Aplomb…) notées de E à Z, avec une révélation de rang animée et des repères tirés de vraies statistiques.",t:["Gamification","Animation"]},
+ {n:"Myrmex",i:"My",c:"#b5482a",img:"img/myrmex.webp",alt:"Capture du jeu Myrmex : la fourmilière et le journal",cat:"Jeux",s:"v1.4",live:1,f:1,d:"Un jeu de colonie de fourmis jouable dans le navigateur, avec œufs surprises, boutique et collection à compléter.",t:["Navigateur","Collection"]},
  {n:"Marginalia",i:"Ma",c:"#8a6a1f",cat:"Applis & SaaS",s:"Refonte",d:"Une appli de notes de lecture pour garder ses passages, idées et réflexions au même endroit.",t:["Lecture","Lovable"]},
- {n:"Vidéo",i:"Vi",c:"#2b2f36",cat:"Outils perso",s:"Prototype",d:"Rechercher et regarder YouTube et Dailymotion au même endroit, dans une interface épurée installable depuis Safari.",t:["Web app","Lecteur"]},
- {n:"Première Tâche",i:"Dr",c:"#c2410c",cat:"Jeux",s:"Prototype",d:"Boss fight en 3D pixel art à la troisième personne : récupérer un œuf d'or gardé par un dragon rapide et redoutable.",t:["3D","Pixel art"]},
- {n:"Épreuve des Profondeurs",i:"Ep",c:"#0e6a8a",cat:"Jeux",s:"Prototype",d:"Exploration sous-marine en 3D pixel art, une épreuve contre la montre au fond d'un lac.",t:["3D","Exploration"]},
- {n:"La Chambre du Gardien",i:"Ch",c:"#35613a",cat:"Jeux",s:"Prototype",d:"Combat de boss rétro façon 32/64-bit contre un serpent géant, dans une chambre souterraine.",t:["Rétro","Boss fight"]},
- {n:"Studio d'apps",i:"St",c:"#121316",cat:"Applis & SaaS",s:"Expérimental",d:"Une équipe d'agents IA (produit puis business) qui conçoit et livre des applis, montée avec Claude Code et Expo.",t:["Agents IA","Claude Code"]},
- {n:"QG",i:"QG",c:"#d97706",cat:"Outils perso",s:"En cours",d:"Un hub pour gamifier ma vie : XP, quêtes et récompenses branchées sur mes routines, fondé sur des études.",t:["Habitudes","XP"]},
+ {n:"Première Tâche",i:"Dr",c:"#c2410c",img:"img/premiere-tache.webp",alt:"Écran titre de Première Tâche, en 3D pixel art",cat:"Jeux",s:"Prototype",d:"Boss fight en 3D pixel art à la troisième personne : récupérer un œuf d'or gardé par un dragon rapide et redoutable.",t:["3D","Pixel art"]},
+ {n:"Épreuve des Profondeurs",i:"Ep",c:"#0e6a8a",img:"img/profondeurs.webp",alt:"Choix du personnage dans l'Épreuve des Profondeurs",cat:"Jeux",s:"Prototype",d:"Exploration sous-marine en 3D pixel art, une épreuve contre la montre au fond d'un lac.",t:["3D","Exploration"]},
+ {n:"La Chambre du Gardien",i:"Ch",c:"#35613a",img:"img/chambre-gardien.webp",alt:"Écran titre de La Chambre du Gardien",cat:"Jeux",s:"Prototype",d:"Combat de boss rétro façon 32/64-bit contre un serpent géant, dans une chambre souterraine.",t:["Rétro","Boss fight"]},
  {n:"Popote",i:"Po",c:"#a3324a",cat:"Outils perso",s:"Chaque semaine",d:"Planning des repas de la semaine : macros, recettes, liste de courses, budget et batch cooking du dimanche.",t:["Nutrition","Automatisation"]},
  {n:"L'Assiette du cadre",i:"As",c:"#4d7c0f",cat:"Applis & SaaS",s:"Concept",d:"Une mini-appli pour choisir vite un déjeuner équilibré près du bureau quand on est sédentaire.",t:["Santé","Mobile"]},
- {n:"Sites pour commerces",i:"Web",c:"#ff4d1f",cat:"Services",s:"Ouvert",live:1,d:"Je crée des sites vitrines simples et rapides pour les commerces de Gardanne et des alentours.",t:["Site vitrine","Local"]},
+ {n:"Sites pour commerces",i:"Web",c:"#ff4d1f",cat:"Services",s:"Prévu",img:"img/site-boulangerie.webp",alt:"Maquette de démonstration du site d'une boulangerie fictive",d:"Bientôt : des sites vitrines simples et rapides pour les commerces de Gardanne et des alentours. En image, une maquette de démonstration pour un commerce fictif.",t:["Site vitrine","Local"]},
  {n:"Coaching sportif",i:"PT",c:"#0f766e",cat:"Services",s:"Diplômé",d:"Formé au PT Course de Bayesian (Menno Henselmans) : programmes d'entraînement et nutrition fondés sur la science.",t:["Muscu","Nutrition"]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const cover=p=>`<div class="cover" style="--c:${p.c}"><b>${esc(p.i)}</b></div>`;
+const cover=p=>p.img?`<div class="cover shot" style="--c:${p.c}"><img src="${esc(p.img)}" alt="${esc(p.alt||p.n)}" loading="lazy" width="960" height="600"></div>`:`<div class="cover" style="--c:${p.c}"><b>${esc(p.i)}</b></div>`;
 const pill=p=>`<span class="pill${p.live?" live":""}">${esc(p.s)}</span>`;
 
 /* à la une */
@@ -232,8 +229,8 @@ render();
 /* parcours */
 const T=[
  ["Déc. 2026","Coach sportif diplômé","PT Course de Bayesian (Menno Henselmans) : entraînement et nutrition basés sur la recherche."],
- ["2026","Project Performance Consultant — Scalian","Contrôle de coûts sur la partie réacteur, en mission au CEA de Cadarache."],
- ["2025","Diplôme d'ingénieur — EIGSI La Rochelle","Master ingénierie généraliste, dominante énergie."],
+ ["2026","Contrôleur de coûts — nucléaire","Suivi et contrôle des coûts sur un projet de réacteur."],
+ ["2025","Diplôme d'ingénieur","Ingénierie généraliste, dominante énergie."],
  ["2022 – 2025","Alternance — TechnicAtome","Estimation des coûts industriels dans le nucléaire, à Aix-en-Provence."]
 ];
 document.getElementById('tl').innerHTML=T.map(r=>`<div class="row"><time>${esc(r[0])}</time><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p></div>`).join('');
