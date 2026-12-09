@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nualas — Projets</title>
+<meta name="claude:search" content="Site vitrine personnel d'un ingénieur qui code, une page qui présente ses projets : applis, outils, jeux et services. On filtre les projets par catégorie, on fait défiler les projets à la une et on copie l'adresse de contact. Style épuré gris clair, titres en capitales, portrait en trame halftone et curseur de terminal, façon site de créateur de contenu tech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: site de créateur-ingénieur, direct, un peu joueur, comme aywen.fr
+   IDEA: une planche imprimée en trame halftone + un curseur de terminal qui clignote
+   PICTURE: portrait halftone géant dans l'accueil, couvertures de projets tramées
+   COLOUR and TYPE: gris clair #eceef1, encre quasi noire, accent orange signal ; Archivo 900 capitales + DM Sans
+   LAYOUT: en-tête, accueil, à la une (carrousel), tous les projets (filtres), parcours, réseaux, contact, pied */
+:root{color-scheme:light dark;--bg:light-dark(#eceef1,#111317);--card:light-dark(#ffffff,#1a1d22);--ink:light-dark(#121316,#eceef1);--mute:light-dark(#5c616b,#9aa0aa);--line:light-dark(#d3d6dc,#2a2e35);--acc:#ff4d1f;--acc2:light-dark(#1d3cff,#7f93ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px);text-transform:uppercase}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.cur::after{content:"_";color:var(--acc);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 15px "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:var(--ink);color:var(--bg);padding:8px 12px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.logo{font:900 18px Archivo,sans-serif;text-decoration:none;letter-spacing:.02em}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;padding:10px 12px;border-radius:999px}
+.links a:hover{background:var(--card)}
+.menu{display:none}
+@media(max-width:720px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:inline-flex}}
+</style>
+<a class="skip" href="#projets">Aller au contenu</a>
+<header>
+  <nav class="nav" aria-label="Principale">
+    <a class="logo" href="#top">NUALAS</a>
+    <button class="btn ghost menu" id="menuBtn" aria-expanded="false" aria-controls="links">+ Menu</button>
+    <div class="links" id="links">
+      <a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#reseaux">Réseaux</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,720px)}
+.hero h1{font-size:clamp(64px,13vw,168px);text-transform:uppercase;letter-spacing:-.02em}
+.tag{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,28px);margin:14px 0 6px}
+.sub{color:var(--mute);font-size:17px;max-width:46ch;margin:0 0 24px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.portrait{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:end}
+.portrait svg{width:100%;height:100%;display:block}
+.stamp{position:absolute;left:-6%;bottom:8%;background:var(--acc);color:#fff;font:900 15px Archivo,sans-serif;text-transform:uppercase;padding:10px 14px;border-radius:6px;transform:rotate(-5deg);box-shadow:0 6px 0 var(--ink)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr;min-height:0}.portrait{justify-self:center;max-width:320px;order:-1}.stamp{left:0}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Nualas<span class="cur"></span></h1>
+      <p class="tag">Clément · Ingénieur · Code · Data · Sport</p>
+      <p class="sub">Ingénieur généraliste passé par l'estimation de coûts dans le nucléaire, je construis maintenant mes propres applis, outils et jeux — souvent avec l'IA comme coéquipière. Ici, tout ce que je fabrique.</p>
+      <div class="ctas"><a class="btn" href="#projets">Voir mes projets →</a><a class="btn ghost" href="#contact">Me contacter</a></div>
+    </div>
+    <div class="portrait" aria-hidden="true">
+      <svg viewBox="0 0 400 400" id="half"></svg>
+      <div class="stamp">En construction permanente</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:var(--bg)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--card);border-radius:20px;overflow:hidden;min-height:380px}
+.slide .cover{min-height:260px}
+.slide .txt{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.slide h3{font-size:clamp(32px,4vw,48px);text-transform:uppercase}
+.slide p{margin:0;color:var(--mute)}
+@media(max-width:700px){.slide{grid-template-columns:1fr}}
+.cover{position:relative;overflow:hidden;display:grid;place-items:center;background:var(--c)}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.35) 38%,transparent 40%) 0 0/9px 9px;-webkit-mask:linear-gradient(135deg,transparent 15%,#000 85%);mask:linear-gradient(135deg,transparent 15%,#000 85%)}
+.cover b{position:relative;font:900 clamp(56px,9vw,120px) Archivo,sans-serif;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink);width:fit-content}
+.pill.live{background:var(--acc);color:#fff}
+</style>
+<section class="band" id="une">
+  <div class="wrap">
+    <div class="head">
+      <h2>À la une</h2>
+      <div class="arrows"><button id="prev" aria-label="Projet précédent">←</button><button id="next" aria-label="Projet suivant">→</button></div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Projets à la une"></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .cover{aspect-ratio:16/10}.card .cover b{font-size:56px}
+.card .in{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px;text-transform:uppercase}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.meta span{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.count{color:var(--mute);font-weight:500}
+</style>
+<section class="band" id="projets">
+  <div class="wrap">
+    <div class="head"><h2>Tous mes projets <span class="count" id="count"></span></h2></div>
+    <p class="sub" style="margin-top:-12px">Applis et SaaS, jeux, outils perso et services : ce qui tourne, ce qui se prototype, et ce qui se refait de zéro.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.tl{display:grid;gap:0;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{font:700 15px "DM Sans",sans-serif;white-space:nowrap;color:var(--acc)}
+.row h3{font-size:20px}
+.row p{margin:0;color:var(--mute)}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="parcours">
+  <div class="wrap">
+    <div class="head"><h2>Parcours</h2></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.socials{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.soc{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:72px;padding-block:10px;padding:0 20px;background:var(--card);border-radius:14px;font:900 18px Archivo,sans-serif;text-transform:uppercase;text-decoration:none}
+.soc small{font:500 13px "DM Sans",sans-serif;text-transform:none;color:var(--mute)}
+</style>
+<section class="band" id="reseaux">
+  <div class="wrap">
+    <div class="head"><h2>Réseaux</h2></div>
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+<style>
+.cta{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta h2{font-size:clamp(34px,5vw,60px)}
+.cta p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));margin:12px 0 0}
+.mail{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.mail code{font:700 clamp(16px,1.8vw,20px) "DM Sans",sans-serif;overflow-wrap:anywhere}
+.cta .btn{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:700px){.cta{grid-template-columns:1fr}}
+footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" id="contact">
+  <div class="wrap cta">
+    <div>
+      <h2>Un projet, un poste, une idée ?<span class="cur"></span></h2>
+      <p>Ingénieur ouvert aux postes en énergie, data ou généraliste — Brest, La Rochelle, Aix-Marseille ou télétravail. Et toujours partant pour construire un site ou une appli avec vous.</p>
+    </div>
+    <div class="mail">
+      <code id="email">nualas.contact@gmail.com</code>
+      <button class="btn" id="copy">Copier l'adresse</button>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Nualas · Fait main, avec un peu d'IA</span><a href="#top">Retour en haut ↑</a></div></footer>
+
+<script>
+{
+const P=[
+ {n:"Alias",i:"Al",c:"#1d3cff",cat:"Applis & SaaS",s:"En cours",live:1,f:1,d:"Coller → Anonymiser → Copier. Une IA locale, sans Internet, masque noms, IBAN, adresses et téléphones avant d'envoyer un texte à Claude, ChatGPT ou DeepSeek.",t:["IA locale","Vie privée","RH"]},
+ {n:"Veritas AI",i:"Ve",c:"#0d7a5f",cat:"Applis & SaaS",s:"Refonte",f:1,d:"Fact-checking d'articles de presse par IA. Né sur Base44, en pleine refonte complète pour en devenir propriétaire du code.",t:["IA","Presse"]},
+ {n:"Myrmex",i:"My",c:"#b5482a",cat:"Jeux",s:"v1.4",live:1,f:1,d:"Un jeu de colonie de fourmis jouable dans le navigateur, avec œufs surprises, boutique et collection à compléter.",t:["Navigateur","Collection"]},
+ {n:"Rang de Vie",i:"Rg",c:"#7a2cff",cat:"Outils perso",s:"En cours",d:"Six stats de vie (Force, Souffle, Mental, Aplomb…) notées de E à Z, avec une révélation de rang animée et des repères tirés de vraies statistiques.",t:["Gamification","Animation"]},
+ {n:"Marginalia",i:"Ma",c:"#8a6a1f",cat:"Applis & SaaS",s:"Refonte",d:"Une appli de notes de lecture pour garder ses passages, idées et réflexions au même endroit.",t:["Lecture","Lovable"]},
+ {n:"Vidéo",i:"Vi",c:"#2b2f36",cat:"Outils perso",s:"Prototype",d:"Rechercher et regarder YouTube et Dailymotion au même endroit, dans une interface épurée installable depuis Safari.",t:["Web app","Lecteur"]},
+ {n:"Première Tâche",i:"Dr",c:"#c2410c",cat:"Jeux",s:"Prototype",d:"Boss fight en 3D pixel art à la troisième personne : récupérer un œuf d'or gardé par un dragon rapide et redoutable.",t:["3D","Pixel art"]},
+ {n:"Épreuve des Profondeurs",i:"Ep",c:"#0e6a8a",cat:"Jeux",s:"Prototype",d:"Exploration sous-marine en 3D pixel art, une épreuve contre la montre au fond d'un lac.",t:["3D","Exploration"]},
+ {n:"La Chambre du Gardien",i:"Ch",c:"#35613a",cat:"Jeux",s:"Prototype",d:"Combat de boss rétro façon 32/64-bit contre un serpent géant, dans une chambre souterraine.",t:["Rétro","Boss fight"]},
+ {n:"Studio d'apps",i:"St",c:"#121316",cat:"Applis & SaaS",s:"Expérimental",d:"Une équipe d'agents IA (produit puis business) qui conçoit et livre des applis, montée avec Claude Code et Expo.",t:["Agents IA","Claude Code"]},
+ {n:"QG",i:"QG",c:"#d97706",cat:"Outils perso",s:"En cours",d:"Un hub pour gamifier ma vie : XP, quêtes et récompenses branchées sur mes routines, fondé sur des études.",t:["Habitudes","XP"]},
+ {n:"Popote",i:"Po",c:"#a3324a",cat:"Outils perso",s:"Chaque semaine",d:"Planning des repas de la semaine : macros, recettes, liste de courses, budget et batch cooking du dimanche.",t:["Nutrition","Automatisation"]},
+ {n:"L'Assiette du cadre",i:"As",c:"#4d7c0f",cat:"Applis & SaaS",s:"Concept",d:"Une mini-appli pour choisir vite un déjeuner équilibré près du bureau quand on est sédentaire.",t:["Santé","Mobile"]},
+ {n:"Sites pour commerces",i:"Web",c:"#ff4d1f",cat:"Services",s:"Ouvert",live:1,d:"Je crée des sites vitrines simples et rapides pour les commerces de Gardanne et des alentours.",t:["Site vitrine","Local"]},
+ {n:"Coaching sportif",i:"PT",c:"#0f766e",cat:"Services",s:"Diplômé",d:"Formé au PT Course de Bayesian (Menno Henselmans) : programmes d'entraînement et nutrition fondés sur la science.",t:["Muscu","Nutrition"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const cover=p=>`<div class="cover" style="--c:${p.c}"><b>${esc(p.i)}</b></div>`;
+const pill=p=>`<span class="pill${p.live?" live":""}">${esc(p.s)}</span>`;
+
+/* à la une */
+const track=document.getElementById('track');
+track.innerHTML=P.filter(p=>p.f).map(p=>`<article class="slide">${cover(p)}<div class="txt">${pill(p)}<h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><p style="font-weight:700;color:var(--ink)">${esc(p.cat)} · ${p.t.map(esc).join(' · ')}</p></div></article>`).join('');
+const go=dir=>{const w=track.clientWidth+16;track.scrollBy({left:dir*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+/* projets + filtres */
+const cats=["Tout",...new Set(P.map(p=>p.cat))];
+let cur="Tout";try{const s=localStorage.getItem('pf-cat');if(cats.includes(s))cur=s}catch(e){}
+const fEl=document.getElementById('filters'),gEl=document.getElementById('grid'),cEl=document.getElementById('count');
+const render=()=>{
+  fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join('');
+  const list=P.filter(p=>cur==="Tout"||p.cat===cur);
+  cEl.textContent='('+list.length+')';
+  gEl.innerHTML=list.map(p=>`<article class="card">${cover(p)}<div class="in">${pill(p)}<h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="meta">${p.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+};
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('pf-cat',cur)}catch(e){}render()});
+render();
+
+/* parcours */
+const T=[
+ ["Déc. 2026","Coach sportif diplômé","PT Course de Bayesian (Menno Henselmans) : entraînement et nutrition basés sur la recherche."],
+ ["2026","Project Performance Consultant — Scalian","Contrôle de coûts sur la partie réacteur, en mission au CEA de Cadarache."],
+ ["2025","Diplôme d'ingénieur — EIGSI La Rochelle","Master ingénierie généraliste, dominante énergie."],
+ ["2022 – 2025","Alternance — TechnicAtome","Estimation des coûts industriels dans le nucléaire, à Aix-en-Provence."]
+];
+document.getElementById('tl').innerHTML=T.map(r=>`<div class="row"><time>${esc(r[0])}</time><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p></div>`).join('');
+
+/* réseaux : remplace url:"" par ton lien quand la chaîne est prête */
+const S=[{n:"YouTube",h:"@nualasfr",url:""},{n:"Instagram",h:"@nualasfr",url:""},{n:"TikTok",h:"@nualasfr",url:""},{n:"GitHub",h:"nualasclement",url:"https://github.com/nualasclement"}];
+document.getElementById('socials').innerHTML=S.map(s=>s.url?`<a class="soc" href="${esc(s.url)}" target="_blank" rel="noopener"><span>${esc(s.n)}<br><small>${esc(s.h)}</small></span><small>↗</small></a>`:`<div class="soc"><span>${esc(s.n)}<br><small>${esc(s.h)}</small></span><small>Bientôt</small></div>`).join('');
+
+/* portrait halftone */
+const svg=document.getElementById('half');let dots='';
+for(let y=0;y<40;y++)for(let x=0;x<40;x++){
+  const cx=x*10+5,cy=y*10+5;
+  const head=Math.hypot((cx-200)/78,(cy-150)/92);
+  const body=Math.hypot((cx-200)/150,(cy-400)/120);
+  let v=Math.max(0,1-Math.min(head,body));
+  v=Math.min(1,v*1.6+(head<1||body<1?.25:0));
+  const shade=v*(0.55+0.45*(1-cx/400));
+  const r=Math.max(0,shade*4.8);
+  if(r>.4)dots+=`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(2)}"/>`;
+}
+svg.innerHTML=`<circle cx="200" cy="200" r="196" fill="var(--card)"/><clipPath id="cl"><circle cx="200" cy="200" r="196"/></clipPath><g clip-path="url(#cl)" fill="var(--ink)">${dots}</g><circle cx="200" cy="200" r="196" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="330" cy="70" r="26" fill="var(--acc)"/>`;
+
+/* menu mobile */
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');
+mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'× Fermer':'+ Menu'});
+lk.addEventListener('click',e=>{if(e.target.tagName==='A'){lk.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='+ Menu'}});
+
+/* copier l'email */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('email').textContent);cp.textContent='Copiée ✓'}catch(e){cp.textContent='Sélectionne-la à la main'}setTimeout(()=>cp.textContent="Copier l'adresse",2200)});
+}
+</script>
+</body>
+</html>
